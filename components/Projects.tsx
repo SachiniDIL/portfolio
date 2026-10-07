@@ -158,6 +158,44 @@ const caseFiles: CaseFile[] = [
       href: "https://github.com/SachiniDIL/simple-RAG",
     },
   },
+  {
+    num: "05",
+    name: "Weekly Report Generator",
+    sub: "versioned team reporting with ai summaries",
+    meta: "Solo full-stack build — Spring Boot & Next.js · Sep 2026",
+    paragraphs: [
+      "A weekly team-reporting platform that replaces status emails with an auditable workflow. Members file structured weekly reports; managers approve them or send them back with a comment, which forks a new editable version while every earlier submission and manager comment is kept as immutable history. Managers get a dashboard with compliance metrics and four charts, a cross-member comparison of blockers and achievements, and per-member profiles.",
+      "A Google Gemini assistant answers questions and writes a weekly summary, grounded only on a server-built digest of the reports that manager is allowed to see. Sign-up is approval-gated, JWTs can be revoked through a tokenVersion claim, login and password reset are rate-limited, and the reset flow never reveals whether an email exists.",
+    ],
+    stats: [
+      {
+        label: "Automated tests",
+        desc: "139 backend tests (JUnit 5, MockMvc, Testcontainers on a real PostgreSQL) plus 142 frontend tests (Jest, React Testing Library).",
+        count: { to: 281 },
+      },
+      {
+        label: "REST endpoints",
+        desc: "Across 9 controllers, serving three roles — member, manager and admin — each with its own purpose-built experience.",
+        count: { to: 34 },
+      },
+      {
+        label: "Database tables",
+        desc: "Owned entirely by five Flyway migrations, with partial unique indexes enforcing one key blocker and one key highlight per version.",
+        count: { to: 11 },
+      },
+      {
+        label: "Access-control layers",
+        desc: "A JWT filter, @PreAuthorize role gates and row-level checks inside services — a member can never read another member's reports.",
+        count: { to: 3 },
+      },
+    ],
+    stack:
+      "Java 21 · Spring Boot 4 · Spring Security · PostgreSQL · Flyway · Testcontainers · Next.js 15 · React 19 · TypeScript · TanStack Query · Tailwind CSS · Recharts · Google Gemini",
+    repo: {
+      label: "github repo",
+      href: "https://github.com/SachiniDIL/weekly-report-generator",
+    },
+  },
 ];
 
 export default function Projects() {

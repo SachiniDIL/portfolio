@@ -13,6 +13,7 @@ const tags = [
   "RAG",
   "NLP",
   "Groq",
+  "Gemini",
   "Ollama",
   "Spring Boot",
   "Java",
