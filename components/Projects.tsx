@@ -83,6 +83,16 @@ const practiceBuilds: PracticeBuild[] = [
     desc: "A from-scratch build covering the TanStack Query v5 mental model with the Next.js App Router: SSR patterns (prefetchQuery + dehydrate + HydrationBoundary), useQuery / useMutation / useQueries, dependent queries, and the two-cache system, backed by MongoDB Atlas.",
     stack: "Next.js App Router · TanStack Query v5 · MongoDB Atlas",
   },
+  {
+    name: "Task Manager",
+    sub: "full-stack task management app",
+    desc: "A full-stack task management application built with NestJS and Next.js. The backend provides REST APIs for creating, viewing, updating and deleting tasks, with request validation and SQLite persistence managed through TypeORM migrations. The responsive frontend includes task status filtering, due-date sorting, create/edit dialogs, delete confirmation, loading and error states, and toast notifications. Docker Compose makes it possible to run both applications together, with persistent database storage.",
+    stack: "NestJS · Next.js · TypeScript · SQLite · TypeORM · Tailwind CSS · shadcn/ui · Docker Compose",
+    repo: {
+      label: "github repo",
+      href: "https://github.com/SachiniDIL/task-manager",
+    },
+  },
 ];
 
 const repoLinkClasses =

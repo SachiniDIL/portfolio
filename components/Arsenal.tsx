@@ -2,36 +2,59 @@ import ArsenalScene from "./ArsenalScene";
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
 
+
 const tags = [
-  "Next.js",
+  // Frontend
   "React",
-  "Redux",
+  "Next.js",
   "TypeScript",
+  "JavaScript",
   "Tailwind CSS",
+  "shadcn/ui",
+  "Redux",
   "TanStack Query",
+
+  // Backend
+  "Java",
+  "Spring Boot",
+  "NestJS",
+  "Node.js",
+  "Python",
+  "REST APIs",
+  "FastAPI",
+
+  // Databases
+  "PostgreSQL",
+  "MySQL",
+  "MongoDB",
+  "SQLite",
+  "TypeORM",
+
+  // AI / Machine Learning
   "LLM Integration",
   "RAG",
   "NLP",
   "Groq",
   "Gemini",
   "Ollama",
-  "Spring Boot",
-  "Java",
-  "MongoDB",
-  "PostgreSQL",
-  "MySQL",
-  "Three.js",
+
+  // DevOps and Tools
   "Docker",
+  "Docker Compose",
   "CI/CD",
   "Git",
   "AWS S3",
+
+  // Other technologies and practices
   "Flutter",
   "Firebase",
   "OAuth",
   "Testing",
+  "Three.js",
   "SEO",
   "Accessibility",
 ];
+
 
 export default function Arsenal() {
   return (
