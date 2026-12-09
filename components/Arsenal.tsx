@@ -1,60 +1,7 @@
 import ArsenalScene from "./ArsenalScene";
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
-
-
-const tags = [
-  // Frontend
-  "React",
-  "Next.js",
-  "TypeScript",
-  "JavaScript",
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Redux",
-  "TanStack Query",
-
-  // Backend
-  "Java",
-  "Spring Boot",
-  "NestJS",
-  "Node.js",
-  "Python",
-  "REST APIs",
-  "FastAPI",
-
-  // Databases
-  "PostgreSQL",
-  "MySQL",
-  "MongoDB",
-  "SQLite",
-  "TypeORM",
-
-  // AI / Machine Learning
-  "LLM Integration",
-  "RAG",
-  "NLP",
-  "Groq",
-  "Gemini",
-  "Ollama",
-
-  // DevOps and Tools
-  "Docker",
-  "Docker Compose",
-  "CI/CD",
-  "Git",
-  "AWS S3",
-
-  // Other technologies and practices
-  "Flutter",
-  "Firebase",
-  "OAuth",
-  "Testing",
-  "Three.js",
-  "SEO",
-  "Accessibility",
-];
-
+import { arsenalSkills } from "@/data/skills";
 
 export default function Arsenal() {
   return (
@@ -73,7 +20,7 @@ export default function Arsenal() {
           </h2>
         </Reveal>
         <div className="mt-5 flex flex-wrap">
-          {tags.map((tag, i) => (
+          {arsenalSkills.map((tag, i) => (
             <Reveal
               key={tag}
               as="span"

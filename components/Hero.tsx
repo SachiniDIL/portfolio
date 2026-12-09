@@ -22,7 +22,7 @@ export default function Hero() {
       </Reveal>
       <Reveal delay={260} className="z-[1]">
         <div className="mt-[22px] flex flex-wrap items-baseline gap-[18px]">
-          <span className="serif-i text-[clamp(20px,3vw,30px)] text-paper">software engineer.</span>
+          <span className="serif-i text-[clamp(20px,3vw,30px)] text-paper">Software Engineer.</span>
           <span className="max-w-[460px] text-[15px] text-muted">
             Final-year Software Engineering undergraduate at SLIIT. Most recently Associate
             Software Engineer at Cloud-eDesign.
