@@ -10,6 +10,26 @@ import { caseStudies, featuredProject, practiceBuilds } from "@/data/projects";
 const repoLinkClasses =
   "mt-4 inline-block w-fit border-b border-line pb-1.5 font-mono text-[13px] text-paper transition-all duration-200 hover:translate-x-1 hover:border-crimson hover:text-crimson";
 
+function ProjectStack({ stack }: { stack: string }) {
+  return (
+    <div className="mt-8">
+      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        Tech stack
+      </p>
+      <ul className="flex flex-wrap gap-2">
+        {stack.split(" · ").map((technology) => (
+          <li
+            key={technology}
+            className="border border-gold/40 bg-gold/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-gold"
+          >
+            {technology}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Projects() {
   const [showPractice, setShowPractice] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -127,9 +147,7 @@ export default function Projects() {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <p className="mt-8 font-mono text-xs uppercase tracking-[0.06em] text-muted">
-              {featuredProject.stack}
-            </p>
+            <ProjectStack stack={featuredProject.stack} />
             <a
               href={featuredProject.repo.href}
               target="_blank"
@@ -190,9 +208,7 @@ export default function Projects() {
                   ))}
                 </div>
               )}
-              <p className="mt-8 font-mono text-xs uppercase tracking-[0.06em] text-muted">
-                {file.stack}
-              </p>
+              <ProjectStack stack={file.stack} />
               <a href={file.repo.href} target="_blank" rel="noreferrer" className={repoLinkClasses}>
                 {file.repo.label}&nbsp;↗
               </a>
@@ -262,9 +278,7 @@ export default function Projects() {
                 <p className="mt-3.5 max-w-[640px] text-[15.5px] leading-[1.7] text-body">
                   {project.desc}
                 </p>
-                <p className="mt-3.5 font-mono text-xs uppercase tracking-[0.06em] text-muted">
-                  {project.stack}
-                </p>
+                <ProjectStack stack={project.stack} />
                 {project.repo && (
                   <a
                     href={project.repo.href}
