@@ -8,7 +8,7 @@ import gradingOverride from "@/public/smartlms/grading-override.png";
 export const featuredProject = {
   name: "SmartLMS",
   sub: "versioned submissions & AI feedback",
-  meta: "Final-year research project — SLIIT · Aug 2025 — May 2026",
+  meta: "Capstone research project — SLIIT · Aug 2025 — May 2026",
   paragraphs: [
     "A microservices-based Learning Management System built to improve programming education through version-controlled submissions, AI-powered plagiarism detection, and real-time feedback.",
     "I’m the sole developer of the AI-enhanced submission, feedback and version-control module within a three-person capstone team — my teammates built the project-management and analytics modules.",

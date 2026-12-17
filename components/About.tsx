@@ -15,10 +15,10 @@ export default function About() {
       <Reveal delay={120}>
         <div className="max-w-[640px] space-y-5 text-[15.5px] leading-[1.7] text-body">
           <p>
-            I&rsquo;m a final-year Software Engineering undergraduate at SLIIT, and most recently
-            an Associate Software Engineer at Cloud-eDesign, where I built and shipped production
-            web apps for client businesses — some solo, some with a team. I&rsquo;m now targeting
-            roles at companies building AI-powered software.
+            I&rsquo;m a Software Engineering graduate from SLIIT. Most recently, I worked as an
+            Associate Software Engineer at Cloud-eDesign, where I built and shipped production web
+            apps for client businesses — some solo, some with a team. I&rsquo;m now targeting roles
+            at companies building AI-powered software.
           </p>
           <p>
             I care about understanding <span className="serif-i text-gold">why</span> a technical
