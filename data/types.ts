@@ -41,6 +41,7 @@ export interface CaseStudy {
   name: string;
   sub: string;
   meta: string;
+  summary: string;
   paragraphs: string[];
   stats?: ProjectStat[];
   stack: string;

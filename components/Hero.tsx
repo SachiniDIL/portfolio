@@ -1,6 +1,7 @@
 import HeroGlow from "./HeroGlow";
 import HeroScene from "./HeroScene";
 import Reveal from "./Reveal";
+import { site } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -10,7 +11,7 @@ export default function Hero() {
       <HeroScene />
       <Reveal className="z-[1]">
         <p className="eyebrow-dot flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] text-gold sm:text-[13px] sm:tracking-[0.25em]">
-          open to software engineering roles · ai-powered products
+          Open to software engineering roles · AI-powered products
         </p>
       </Reveal>
       <Reveal delay={120} className="z-[1] mt-6">
@@ -29,9 +30,24 @@ export default function Hero() {
           </span>
         </div>
       </Reveal>
+      <Reveal delay={360} className="z-[1] mt-8 flex flex-wrap gap-3">
+        <a
+          href="#work"
+          className="inline-flex min-h-11 items-center border border-gold bg-gold px-5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-bg transition-colors duration-200 hover:bg-paper hover:border-paper"
+        >
+          View projects
+        </a>
+        <a
+          href={site.cvPath}
+          download
+          className="inline-flex min-h-11 items-center border border-line px-5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-paper transition-colors duration-200 hover:border-gold hover:text-gold"
+        >
+          Download CV
+        </a>
+      </Reveal>
       <a
         href="#about"
-        className="absolute bottom-9 left-[6vw] z-[1] font-mono text-[11.5px] tracking-[0.15em] text-muted transition-colors duration-200 hover:text-paper"
+        className="absolute bottom-7 left-[6vw] z-[1] inline-flex min-h-11 items-center font-mono text-xs tracking-[0.15em] text-muted transition-colors duration-200 hover:text-paper"
       >
         <span className="inline-block motion-safe:animate-bob">↓</span>
         &nbsp;&nbsp;SCROLL

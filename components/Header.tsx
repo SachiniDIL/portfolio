@@ -75,7 +75,7 @@ export default function Header() {
         <div className="flex h-14 items-center justify-between px-[6vw]">
           <Link
             href="/"
-            className="display text-[20px] tracking-[0.04em] text-paper transition-colors duration-200 hover:text-crimson"
+            className="display text-[20px] tracking-[0.04em] text-paper transition-colors duration-200 hover:text-gold"
           >
             Sachini Dilrangi<span className="text-crimson">.</span>
           </Link>
@@ -85,7 +85,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-colors duration-200 hover:text-crimson"
+                  className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.15em] text-muted transition-colors duration-200 hover:text-gold"
                 >
                   {link.label}
                 </Link>
@@ -94,7 +94,7 @@ export default function Header() {
             <a
               href={site.cvPath}
               download
-              className="border border-line px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson"
+              className="inline-flex min-h-11 items-center border border-line px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors duration-200 hover:border-gold hover:text-gold"
             >
               CV ↓
             </a>
@@ -105,7 +105,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:text-crimson md:hidden"
+            className="inline-flex min-h-11 items-center px-2 font-mono text-xs uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:text-gold md:hidden"
           >
             Menu
           </button>
@@ -126,7 +126,7 @@ export default function Header() {
             <button
               type="button"
               onClick={close}
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors duration-200 hover:text-crimson"
+              className="inline-flex min-h-11 items-center px-2 font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-200 hover:text-gold"
             >
               Close
             </button>
@@ -142,8 +142,8 @@ export default function Header() {
                 onClick={close}
                 className="group flex items-baseline gap-4 py-2"
               >
-                <span className="font-mono text-xs text-crimson">0{i + 1}</span>
-                <span className="display text-[clamp(30px,8vw,52px)] leading-none text-paper transition-colors duration-200 group-hover:text-crimson">
+                <span className="font-mono text-xs text-gold">0{i + 1}</span>
+                <span className="display text-[clamp(30px,8vw,52px)] leading-none text-paper transition-colors duration-200 group-hover:text-gold">
                   {link.label}
                 </span>
               </Link>
@@ -152,7 +152,7 @@ export default function Header() {
               href={site.cvPath}
               download
               onClick={close}
-              className="mt-8 w-fit border border-line px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson"
+              className="mt-8 inline-flex min-h-11 w-fit items-center border border-line px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:border-gold hover:text-gold"
             >
               Download CV ↓
             </a>

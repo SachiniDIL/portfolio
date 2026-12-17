@@ -34,11 +34,12 @@ function serialize(doc: PostDocument): Post {
   };
 }
 
-// Every reader here fails soft (empty result) rather than throwing, so the
-// rest of the static site keeps building/rendering before Mongo is wired up
-// or if Atlas is briefly unreachable — the blog just shows an empty state.
+// The status-aware reader lets the blog distinguish an empty collection from
+// a database outage. Other consumers keep the existing fail-soft behavior.
 
-export async function getAllPosts(): Promise<Post[]> {
+export async function getAllPostsResult(): Promise<
+  { status: "available"; posts: Post[] } | { status: "unavailable"; posts: [] }
+> {
   try {
     const db = await getDb();
     const collection = db.collection<PostDocument>(COLLECTION);
@@ -49,11 +50,16 @@ export async function getAllPosts(): Promise<Post[]> {
     console.log(
       `[blog] getAllPosts (v2, after removing MONGODB_DB): db="${db.databaseName}" totalDocsInCollection=${totalCount} nonDraftReturned=${docs.length}`
     );
-    return docs.map(serialize);
+    return { status: "available", posts: docs.map(serialize) };
   } catch (err) {
     console.warn("[blog] getAllPosts failed:", (err as Error).message);
-    return [];
+    return { status: "unavailable", posts: [] };
   }
+}
+
+export async function getAllPosts(): Promise<Post[]> {
+  const result = await getAllPostsResult();
+  return result.posts;
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {

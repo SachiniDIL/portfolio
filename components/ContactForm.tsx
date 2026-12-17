@@ -3,15 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "fallback";
 
 const fieldClasses =
-  "mt-2 w-full border-b border-line bg-transparent pb-2.5 pt-1 text-[15px] text-paper outline-none transition-colors duration-200 placeholder:text-muted/50 focus:border-crimson";
+  "mt-2 w-full border-b border-line bg-transparent pb-2.5 pt-1 text-[15px] text-paper transition-colors duration-200 placeholder:text-muted focus:border-gold";
 
 const labelClasses = "font-mono text-[11px] uppercase tracking-[0.2em] text-gold";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,6 +24,7 @@ export default function ContactForm() {
     const message = String(data.get("message") ?? "").trim();
 
     setStatus("sending");
+    setFallbackHref(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -30,11 +32,10 @@ export default function ContactForm() {
         body: JSON.stringify({ name, email, message }),
       });
       if (res.status === 503) {
-        // SMTP not configured yet — fall back to the visitor's mail client.
         const subject = encodeURIComponent(`Portfolio contact from ${name}`);
         const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-        window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-        setStatus("idle");
+        setFallbackHref(`mailto:${site.email}?subject=${subject}&body=${body}`);
+        setStatus("fallback");
         return;
       }
       const json = await res.json();
@@ -50,7 +51,16 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-[560px]">
+    <form
+      onSubmit={handleSubmit}
+      onChange={() => {
+        if (status === "fallback") {
+          setStatus("idle");
+          setFallbackHref(null);
+        }
+      }}
+      className="max-w-[560px]"
+    >
       <input
         type="checkbox"
         name="botcheck"
@@ -96,7 +106,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="border border-line px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center border border-line px-8 py-3 font-mono text-xs uppercase tracking-[0.2em] text-paper transition-colors duration-200 hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
@@ -104,9 +114,22 @@ export default function ContactForm() {
             {status === "sent" && (
               <span className="text-gold">Message sent — I&rsquo;ll get back to you soon.</span>
             )}
+            {status === "fallback" && fallbackHref && (
+              <span className="text-paper">
+                Email delivery is unavailable.{" "}
+                <a href={fallbackHref} className="text-gold underline underline-offset-4">
+                  Open an email draft
+                </a>
+                .
+              </span>
+            )}
             {status === "error" && (
-              <span className="text-crimson">
-                Something went wrong — email me directly instead.
+              <span className="text-paper">
+                Something went wrong.{" "}
+                <a href={`mailto:${site.email}`} className="text-gold underline underline-offset-4">
+                  Email me directly
+                </a>
+                .
               </span>
             )}
           </p>

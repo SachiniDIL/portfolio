@@ -6,14 +6,17 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeHighlight from "rehype-highlight";
 
 const linkClasses =
-  "border-b border-line text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson";
+  "border-b border-line text-paper transition-colors duration-200 hover:border-gold hover:text-gold";
 
 const mdxComponents: MDXRemoteProps["components"] = {
   h1: (props: ComponentProps<"h1">) => (
     <h1 className="display mt-12 text-[clamp(32px,5vw,52px)] leading-[1]" {...props} />
   ),
   h2: (props: ComponentProps<"h2">) => (
-    <h2 className="display mt-10 text-[clamp(26px,4vw,40px)] leading-[1.05]" {...props} />
+    <h2
+      className="display mt-10 scroll-mt-20 text-[clamp(26px,4vw,40px)] leading-[1.05]"
+      {...props}
+    />
   ),
   h3: (props: ComponentProps<"h3">) => (
     <h3 className="display mt-8 text-[clamp(22px,3vw,30px)] leading-[1.1]" {...props} />

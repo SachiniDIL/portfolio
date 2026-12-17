@@ -27,7 +27,7 @@ export default function Arsenal() {
               delay={i * 40}
               className="arsenal-tag display py-2.5 pr-[18px] text-[clamp(26px,4vw,46px)] tracking-[0.02em] text-paper sm:py-3.5 sm:pr-[30px]"
             >
-              <span className="cursor-default transition-colors duration-200 hover:text-crimson">
+              <span className="cursor-default transition-colors duration-200 hover:text-gold">
                 {tag}
               </span>
             </Reveal>

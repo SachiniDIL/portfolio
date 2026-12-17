@@ -8,19 +8,21 @@ import SectionTag from "./SectionTag";
 import { caseStudies, featuredProject, practiceBuilds } from "@/data/projects";
 
 const repoLinkClasses =
-  "mt-4 inline-block w-fit border-b border-line pb-1.5 font-mono text-[13px] text-paper transition-all duration-200 hover:translate-x-1 hover:border-crimson hover:text-crimson";
+  "mt-4 inline-flex min-h-11 w-fit items-center border-b border-line pb-1.5 font-mono text-sm text-paper transition-all duration-200 hover:translate-x-1 hover:border-gold hover:text-gold";
 
 function ProjectStack({ stack }: { stack: string }) {
+  const technologies = stack.split(" · ");
+
   return (
     <div className="mt-8">
       <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
         Tech stack
       </p>
       <ul className="flex flex-wrap gap-2">
-        {stack.split(" · ").map((technology) => (
+        {technologies.map((technology) => (
           <li
             key={technology}
-            className="border border-gold/40 bg-gold/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-gold"
+            className="flex min-h-9 items-center border border-gold/40 bg-gold/10 px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-gold"
           >
             {technology}
           </li>
@@ -49,7 +51,7 @@ export default function Projects() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-[140px_1fr] sm:gap-8">
         <Reveal>
-          <div className="display text-[44px] leading-none text-crimson-dim sm:text-[70px]">01</div>
+          <div className="display text-[44px] leading-none text-crimson sm:text-[70px]">01</div>
         </Reveal>
         <div>
           <Reveal>
@@ -95,7 +97,8 @@ export default function Projects() {
                 target="_blank"
                 rel="noreferrer"
                 title="Open full-size screenshot"
-                className="block border border-line bg-bg2 p-2 transition-colors duration-200 hover:border-crimson"
+                aria-label={`Open full-size screenshot: ${shot.caption} (opens in a new tab)`}
+                className="block border border-line bg-bg2 p-2 transition-colors duration-200 hover:border-gold"
               >
                 <div className="relative h-[280px] sm:h-[360px]">
                   <Image
@@ -128,7 +131,7 @@ export default function Projects() {
                           featuredProject.screenshots.length
                       )
                     }
-                    className="flex h-8 w-8 items-center justify-center border border-line text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson"
+                    className="flex h-11 w-11 items-center justify-center border border-line text-paper transition-colors duration-200 hover:border-gold hover:text-gold"
                   >
                     ←
                   </button>
@@ -138,7 +141,7 @@ export default function Projects() {
                     onClick={() =>
                       setShotIndex((i) => (i + 1) % featuredProject.screenshots.length)
                     }
-                    className="flex h-8 w-8 items-center justify-center border border-line text-paper transition-colors duration-200 hover:border-crimson hover:text-crimson"
+                    className="flex h-11 w-11 items-center justify-center border border-line text-paper transition-colors duration-200 hover:border-gold hover:text-gold"
                   >
                     →
                   </button>
@@ -152,9 +155,10 @@ export default function Projects() {
               href={featuredProject.repo.href}
               target="_blank"
               rel="noreferrer"
+              aria-label={`View ${featuredProject.name} source on GitHub (opens in a new tab)`}
               className={repoLinkClasses}
             >
-              {featuredProject.repo.label}&nbsp;↗
+              View source on GitHub&nbsp;↗
             </a>
           </Reveal>
         </div>
@@ -166,7 +170,7 @@ export default function Projects() {
           className="mt-14 grid grid-cols-1 gap-4 border-t border-line pt-12 sm:grid-cols-[140px_1fr] sm:gap-8"
         >
           <Reveal>
-            <div className="display text-[44px] leading-none text-crimson-dim sm:text-[70px]">
+            <div className="display text-[44px] leading-none text-crimson sm:text-[70px]">
               {file.num}
             </div>
           </Reveal>
@@ -178,39 +182,54 @@ export default function Projects() {
                 {file.meta}
               </p>
             </Reveal>
+            <p className="mt-6 max-w-[680px] text-[16px] leading-[1.7] text-body">
+              {file.summary}
+            </p>
             <Reveal delay={100}>
-              <div className="mt-8 max-w-[680px] space-y-5 text-[15.5px] leading-[1.7] text-body">
-                {file.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                ))}
-              </div>
-              {file.stats && (
-                <div
-                  className={`mt-10 grid grid-cols-1 gap-px border border-line bg-line ${
-                    file.stats.length === 1 ? "max-w-[420px]" : "sm:grid-cols-2 lg:grid-cols-4"
-                  }`}
-                >
-                  {file.stats.map((stat, i) => (
-                    <div
-                      key={stat.label}
-                      className="group bg-bg transition-colors duration-300 hover:bg-bg2"
-                    >
-                      <Reveal delay={i * 120} className="p-5 sm:p-7">
-                        <div className="display text-[clamp(44px,5vw,64px)] leading-none text-paper transition-all duration-300 group-hover:[text-shadow:0_0_40px_rgba(200,16,46,0.5)]">
-                          <CountUp {...stat.count} />
-                        </div>
-                        <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-                          {stat.label}
-                        </div>
-                        <p className="mt-3 text-[13.5px] leading-[1.6] text-muted">{stat.desc}</p>
-                      </Reveal>
-                    </div>
+              <details className="group mt-5 border-y border-line py-4">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-[0.12em] text-gold">
+                  <span className="group-open:hidden">Read case study</span>
+                  <span className="hidden group-open:inline">Hide case study</span>
+                </summary>
+                <div className="mt-5 max-w-[680px] space-y-5 text-[15.5px] leading-[1.7] text-body">
+                  {file.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                   ))}
                 </div>
-              )}
+                {file.stats && (
+                  <div
+                    className={`mt-8 grid grid-cols-1 gap-px border border-line bg-line ${
+                      file.stats.length === 1 ? "max-w-[420px]" : "sm:grid-cols-2 lg:grid-cols-4"
+                    }`}
+                  >
+                    {file.stats.map((stat, i) => (
+                      <div
+                        key={stat.label}
+                        className="group bg-bg transition-colors duration-300 hover:bg-bg2"
+                      >
+                        <Reveal delay={i * 120} className="p-5 sm:p-7">
+                          <div className="display text-[clamp(44px,5vw,64px)] leading-none text-paper transition-all duration-300 group-hover:[text-shadow:0_0_40px_rgba(200,16,46,0.5)]">
+                            <CountUp {...stat.count} />
+                          </div>
+                          <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                            {stat.label}
+                          </div>
+                          <p className="mt-3 text-[13.5px] leading-[1.6] text-muted">{stat.desc}</p>
+                        </Reveal>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </details>
               <ProjectStack stack={file.stack} />
-              <a href={file.repo.href} target="_blank" rel="noreferrer" className={repoLinkClasses}>
-                {file.repo.label}&nbsp;↗
+              <a
+                href={file.repo.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${file.name} source on GitHub (opens in a new tab)`}
+                className={repoLinkClasses}
+              >
+                View source on GitHub&nbsp;↗
               </a>
             </Reveal>
           </div>
@@ -225,22 +244,24 @@ export default function Projects() {
           className="group flex w-full cursor-pointer items-center justify-between gap-6 py-7 text-left transition-colors duration-200 hover:bg-bg2"
         >
           <span>
-            <span className="display block text-[clamp(24px,3.4vw,34px)] leading-none text-paper transition-colors duration-200 group-hover:text-crimson">
+            <span className="display block text-[clamp(24px,3.4vw,34px)] leading-none text-paper transition-colors duration-200 group-hover:text-gold">
               {showPractice ? "Hide practice builds" : `Practice builds (${practiceBuilds.length})`}
             </span>
             <span className="serif-i mt-2 block text-[clamp(14px,1.6vw,17px)] text-gold">
-              {showPractice ? "collapse this section" : "built to learn, not flagship work — worth a look ↓"}
+              {showPractice
+                ? "Collapse this section"
+                : "Built to learn, not flagship work — worth a look ↓"}
             </span>
           </span>
           <span className="relative flex h-12 w-12 shrink-0 items-center justify-center">
             {!showPractice && (
               <span
                 aria-hidden
-                className="absolute inset-0 rounded-full bg-crimson/30 animate-ping"
+                className="absolute inset-0 rounded-full bg-crimson/30 motion-safe:animate-ping"
               />
             )}
             <span
-              className={`relative flex h-12 w-12 items-center justify-center rounded-full border border-crimson bg-crimson/10 text-crimson transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-crimson group-hover:text-paper ${
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-gold/10 text-gold transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-gold group-hover:text-bg ${
                 showPractice ? "rotate-180" : ""
               }`}
             >
@@ -284,15 +305,16 @@ export default function Projects() {
                     href={project.repo.href}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={`View ${project.name} source on GitHub (opens in a new tab)`}
                     className={repoLinkClasses}
                   >
-                    {project.repo.label}&nbsp;↗
+                    View source on GitHub&nbsp;↗
                   </a>
                 )}
               </Reveal>
             ))}
             {practiceBuilds.some((p) => !p.repo) && (
-              <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.15em] text-muted/60">
+              <p className="mt-8 font-mono text-xs uppercase tracking-[0.15em] text-muted">
                 Remaining repos — links coming soon
               </p>
             )}

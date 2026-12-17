@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgCard({
     eyebrow: "Open to Software Engineering Roles",
     title: "Sachini Dilrangi",
-    tagline: "Software Engineer — building AI-powered products with a real industrial workflow.",
+    tagline: "Software Engineer — Building AI-powered products with a real industrial workflow.",
   });
 }

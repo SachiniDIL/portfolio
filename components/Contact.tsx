@@ -4,7 +4,7 @@ import SectionTag from "./SectionTag";
 import { site } from "@/lib/site";
 
 const directLinkClasses =
-  "w-fit border-b border-line pb-1.5 font-mono text-base transition-all duration-200 hover:translate-x-1 hover:border-crimson hover:text-crimson";
+  "inline-flex min-h-11 w-fit items-center border-b border-line pb-1.5 font-mono text-base transition-all duration-200 hover:translate-x-1 hover:border-gold hover:text-gold";
 
 export default function Contact() {
   return (
@@ -46,7 +46,7 @@ export default function Contact() {
               {site.linkedinLabel}
             </a>
             <a href={site.cvPath} download className={`${directLinkClasses} text-gold`}>
-              download cv (pdf) ↓
+              Download CV (PDF) ↓
             </a>
           </div>
         </Reveal>

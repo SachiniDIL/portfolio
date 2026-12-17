@@ -13,7 +13,7 @@ export default function Experience() {
         {roles.map((role, i) => (
           <Reveal key={role.title} delay={i * 100} className="group py-9">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <h3 className="display text-[clamp(32px,5vw,64px)] leading-[0.95] text-paper transition-colors duration-300 group-hover:text-crimson">
+              <h3 className="display text-[clamp(32px,5vw,64px)] leading-[0.95] text-paper transition-colors duration-300 group-hover:text-gold">
                 {role.title}
               </h3>
               <span className="font-mono text-[13px] tracking-[0.05em] text-gold">
@@ -58,7 +58,7 @@ export default function Experience() {
                 href={client.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block w-fit border-b border-line pb-1.5 font-mono text-[14px] text-paper transition-all duration-200 hover:translate-x-1 hover:border-crimson hover:text-crimson"
+                className="inline-flex min-h-11 w-fit items-center border-b border-line pb-1.5 font-mono text-sm text-paper transition-all duration-200 hover:translate-x-1 hover:border-gold hover:text-gold"
               >
                 {client.name}&nbsp;↗
               </a>

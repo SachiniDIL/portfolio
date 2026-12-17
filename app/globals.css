@@ -47,6 +47,11 @@ html {
   scroll-behavior: smooth;
 }
 
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 section[id] {
   scroll-margin-top: 56px;
 }
@@ -131,7 +136,7 @@ body {
   .hljs-selector-tag,
   .hljs-literal,
   .hljs-tag {
-    color: var(--crimson);
+    color: #ff5f79;
   }
 
   .hljs-string,
@@ -161,5 +166,17 @@ body {
   .hljs-built_in,
   .hljs-variable {
     color: var(--body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

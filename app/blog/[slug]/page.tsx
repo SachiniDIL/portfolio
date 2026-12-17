@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArticleTableOfContents from "@/components/ArticleTableOfContents";
 import { getAllSlugs, getPostBySlug } from "@/lib/posts";
 import { MDXContent } from "@/lib/mdx";
 import { site } from "@/lib/site";
+import { formatTagLabel } from "@/lib/format-tag";
 
 export const revalidate = 3600;
 
@@ -81,7 +83,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       <article className="mx-auto max-w-[720px]">
         <Link
           href="/blog"
-          className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-colors duration-200 hover:text-crimson"
+          className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.15em] text-muted transition-colors duration-200 hover:text-gold"
         >
           ← The Log
         </Link>
@@ -101,7 +103,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           {post.tags.length > 0 && (
             <>
               <span>·</span>
-              <span className="text-gold">{post.tags.map((t) => `#${t}`).join(" ")}</span>
+              <span className="normal-case text-gold">
+                {post.tags.map(formatTagLabel).join(" · ")}
+              </span>
             </>
           )}
         </div>
@@ -117,7 +121,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           />
         </div>
 
-        <div className="mt-4">
+        <ArticleTableOfContents key={post.slug} contentId="article-body" />
+
+        <div id="article-body" className="mt-4">
           <MDXContent source={post.content} />
         </div>
       </article>
